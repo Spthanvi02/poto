@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Light Simulator</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+}
+        .traffic-light{
+            width: 200px; /* Adjust width to make it more vertical */
+            padding: 20px;
+            border-radius: 20px;
+            border: 3.7px solid black;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            
+        }
+        .light{
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            margin: 10px;
+            border:4px solid black;
+            margin-top: 50px;
+
+        }
+        .red{
+            background-color: red;
+        }
+        .yellow{
+            background-color: yellow;
+        }
+        .green{
+            background-color: green;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="traffic-light">
+        <div class="light red"></div>
+        <div class="light yellow"></div>
+        <div class="light green"></div>
+    </div>
+    <script>
+        const redLight=document.querySelector('.red');
+        const yellowLight=document.querySelector('.yellow');
+        const greenLight=document.querySelector('.green');
+
+        function changeLight(){
+            setTimeout(() => {
+                redLight.style.backgroundColor='red';
+                yellowLight.style.backgroundColor='transparent';
+                greenLight.style.backgroundColor='transparent';
+                setTimeout(() => {
+                    redLight.style.backgroundColor='transparent';
+                    yellowLight.style.backgroundColor='yellow';
+                    greenLight.style.backgroundColor='transparent';
+                    setTimeout(() => {
+                        redLight.style.backgroundColor='transparent';
+                        yellowLight.style.backgroundColor='transparent';
+                        greenLight.style.backgroundColor='green';
+
+
+                    changeLight();
+                    },2000);
+
+
+                },4000);
+
+            },6000);
+        }
+        changeLight();
+
+
+    </script>
+    
+</body>
+</html>
